@@ -109,8 +109,7 @@ Optional: `GEMINI_API_KEY=...` (and `NEUROLOOP_MODEL`) enables the Gemini brain.
 Python, FastAPI, Uvicorn, Pydantic, NumPy, pytest, httpx · Plotly.js (CDN, with a built-in SVG fallback) · Source Serif 4, IBM Plex Sans and IBM Plex Mono (Google Fonts) · Google Gemini API via `google-genai` (optional) · Built with Claude Code (Claude Opus 5.5) using the ui-ux-pro-max and graphify skills. Demo video voice: Sarvam AI text-to-speech (bulbul:v3), checked word for word with Sarvam speech-to-text. The scripts that record and narrate it are in `tools/pitch/` and read the key from `SARVAM_API_KEY`. The Wilson–Cowan rate model follows the standard textbook formulation. Parameters were tuned by us today.
 
 ## Team
-Team **checkmate**. Members: _TODO: add full names_
-
+Team **checkmate**. Members: Trisha Das, Aman Kumar, Sashank Vutukuri
 ## Repo map
 `RTY-BRIEF.md` (brief, unchanged) · `START.md` · `backend/neuroloop/{schemas,envs,guardrails,harness,models,api}` · `web/` (UI) · `backend/tests/` · `docs/` (PRD, architecture, research, plan)
 
