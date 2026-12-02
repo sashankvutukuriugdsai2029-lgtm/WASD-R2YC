@@ -5,7 +5,39 @@
 > `"technical developer monospace data" --domain typography`, `"real-time time series line chart" --domain chart`.
 > We kept the palette, style and chart guidance. We **rejected** the tool's suggestions of Glassmorphism (it hurts dense data legibility) and Cinzel/Josefin (a luxury real-estate mood), plus a first-pass "Portfolio Grid" pattern (off-target). This follows the skill's own rule: verify fit, and don't persist unverified output.
 
-## 1. Direction
+## 0. Current direction (2 Dec 2026 revision, supersedes the tokens in §1 and §2)
+
+The shipped UI (`web/`) uses a **six-step green palette** and a plain, editorial layout. We revised it on purpose to avoid the common tells of AI-generated sites:
+
+| Avoid | What we do instead |
+|---|---|
+| Purple or rainbow gradients | Flat colours only, no gradients anywhere |
+| Pill badges and chips everywhere | Status is a coloured word; example questions are underlined text links |
+| Fake macOS window bars around screenshots or charts | Charts sit in a plain bordered figure |
+| Generic icon sets added for decoration | No decorative icons. If one is ever needed for a control, use Lucide |
+| Cards for everything, floating or hover-lift animations | Sections separated by hairlines. Only the form and the live panel have a border. No movement on hover |
+| Background grids and glows | Flat `#051F20` page background |
+| Marketing copy and "no credit card required" lines under buttons | Short, specific sentences. The simulation disclaimer lives in the footer and in each result's limits |
+
+```css
+:root {
+  --g0: #051F20;  /* page background */
+  --g1: #0B2B26;  /* form surface, tour caption */
+  --g2: #163832;  /* hairlines, dividers */
+  --g3: #235347;  /* input borders, chart axes */
+  --g4: #8EB69B;  /* muted text, focus ring, inhibitory trace */
+  --g5: #DAF1DE;  /* headings, primary button, population A trace */
+  --text: #BFD6C5;
+  /* status words */
+  --good: #A6E3B4; --bad: #EFA48B; --unsure: #E6CC8A;
+  /* data series: colour AND dash style */
+  --ea: #DAF1DE /* solid */; --eb: #E3AE72 /* dashed, the one warm accent */; --inh: #8EB69B /* dotted */;
+}
+```
+
+**Typography:** headings in **Source Serif 4**, body in **IBM Plex Sans**, numbers and parameter values in **IBM Plex Mono**.
+
+## 1. Direction (original plan)
 
 **"Instrument panel for a lab."** Dark, calm and data-dense. The UI should feel like an oscilloscope plus a lab notebook, not a marketing site. Motion is used only to convey state changes (a new event arrives, a hypothesis is revised).
 

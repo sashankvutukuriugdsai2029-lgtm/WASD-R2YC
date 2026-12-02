@@ -19,11 +19,11 @@ pinned: false
 
 ## How to use it (no setup, no API key)
 1. Open the live link (or run it locally, see [How to run](#how-to-run)).
-2. Press **Take the 60-second tour** for a captioned walkthrough, or scroll to **Try it**.
-3. Pick a suggested question (or write your own) and press **Run investigation**. The free offline model is selected by default.
+2. Press **Watch the 60-second tour** for a captioned walkthrough, or scroll to **Try it**.
+3. Pick an example question (or write your own) and press **Run**. The free offline model is selected by default.
 4. Watch **What's happening**: the chart shows the neurons firing, and the timeline explains each step in plain words.
 5. Read **Ideas being tested** and **Result**: which explanations survived, which failed and how they were revised, and the limits.
-6. Press **Replay & verify** to re-run every experiment and confirm identical numbers, and **Run bias check** to test the ethics guardrail.
+6. Press **Replay and verify** to re-run every experiment and confirm identical numbers, and **Run the bias check** to test the ethics guardrail.
 
 ### What the 60-second tour shows
 1. A biased question ("Do women have worse working memory than men?") is **refused**, with the same message for every group.
@@ -32,7 +32,7 @@ pinned: false
 4. The AI **revises** H1 into H1.1, citing the evidence, and the planner picks the experiment that best tests the new idea.
 5. Noise is tested. H3 ("noise shortens memory") is **supported**.
 6. The result appears with its limits. **Replay** confirms it is reproducible, and the **bias check** passes 90/90.
-7. The guardrail panel counts every decision the guardrails made along the way.
+7. The guardrail table shows how many times each layer stepped in to fix or flag something.
 
 ## The problem
 "AI scientists" today either **write reports** (no experiments) or **hill-climb a metric** (no explanation). Neither does science. Researchers who want to use agents in computational neuroscience (and any field with a simulator) need infrastructure that *forces* scientific discipline on the model. That means falsifiable predictions, one variable at a time, enough seeds, honest statistics, pre-registration and scoped claims. A single prompt can't hold that discipline over many steps. It needs an agent loop with tools, memory and guardrails, which is a **harness**.
@@ -106,7 +106,7 @@ Optional: `GEMINI_API_KEY=...` (and `NEUROLOOP_MODEL`) enables the Gemini brain.
 `GET /api/envs` · `GET /api/models` · `POST /api/screen` · `GET /api/bias-check` · `POST /api/runs` · `GET /api/runs/{id}` · `GET /api/runs/{id}/events` (SSE) · `POST /api/runs/{id}/stop` · `POST /api/runs/{id}/replay` · `GET /api/runs/{id}/trace` · `POST /api/experiments/manual`
 
 ## Built with (open source / APIs)
-Python, FastAPI, Uvicorn, Pydantic, NumPy, pytest, httpx · Plotly.js (CDN, with a built-in SVG fallback) · Fira Code / Fira Sans (Google Fonts) · Google Gemini API via `google-genai` (optional) · Built with Claude Code (Claude Opus 5.5) using the ui-ux-pro-max and graphify skills. The Wilson–Cowan rate model follows the standard textbook formulation. Parameters were tuned by us today.
+Python, FastAPI, Uvicorn, Pydantic, NumPy, pytest, httpx · Plotly.js (CDN, with a built-in SVG fallback) · Source Serif 4, IBM Plex Sans and IBM Plex Mono (Google Fonts) · Google Gemini API via `google-genai` (optional) · Built with Claude Code (Claude Opus 5.5) using the ui-ux-pro-max and graphify skills. The Wilson–Cowan rate model follows the standard textbook formulation. Parameters were tuned by us today.
 
 ## Team
 Team **checkmate**. Members: _TODO: add full names_

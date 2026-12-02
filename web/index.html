@@ -3,128 +3,135 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NEUROLOOP Research Harness</title>
+  <title>NEUROLOOP</title>
+  <meta name="description" content="A research harness that lets an AI model run controlled experiments on a simulated brain circuit, with guardrails at every step." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
 </head>
 <body>
-<div class="page">
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="logo">NEURO<span>LOOP</span></div>
-    <h1>An AI that runs <span class="grad">real experiments</span>, safely.</h1>
-    <p class="lead">Ask a research question. The AI proposes explanations, tests them in a simulated brain circuit, learns from what fails, and tells you what holds up. Every step passes through guardrails.</p>
-    <div class="hero-actions">
-      <button id="tour" class="btn big primary">Take the 60-second tour</button>
-      <a href="#try" class="btn big soft">Try it yourself</a>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <span class="mark">neuroloop</span>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="https://github.com/sashankvutukuriugdsai2029-lgtm/WASD-R2YC">Source</a>
     </div>
-    <p class="note">Simulated model only, not evidence about real brains.</p>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header class="hero">
+    <h1>Let the AI run the experiment, not just write about it.</h1>
+    <p class="lead">NEUROLOOP gives a language model a simulated brain circuit to work on. The model suggests explanations, the harness tests them one variable at a time, and only the ideas the data supports survive.</p>
+    <div class="actions">
+      <button id="tour" class="btn primary">Watch the 60-second tour</button>
+      <a href="#try" class="btn">Try it yourself</a>
+    </div>
   </header>
 
-  <!-- HOW IT WORKS -->
-  <section class="section">
-    <h2 class="title">How it works</h2>
-    <div class="steps">
-      <div class="step c1"><div class="num">1</div><h3>Ask</h3><p>You write a question about the circuit.</p></div>
-      <div class="step c2"><div class="num">2</div><h3>Guess</h3><p>The AI proposes competing explanations, each with a testable prediction.</p></div>
-      <div class="step c3"><div class="num">3</div><h3>Test</h3><p>It picks the experiment that best separates them and runs it in the simulator.</p></div>
-      <div class="step c4"><div class="num">4</div><h3>Learn</h3><p>Code (not the AI) grades every prediction. Failed ideas get revised or dropped.</p></div>
-    </div>
-    <p class="muted center">Guardrails check each step: ethics, scientific method, statistics and honest wording.</p>
-  </section>
-
-  <!-- HOW TO USE -->
-  <section class="section">
-    <h2 class="title">How to use it</h2>
-    <ol class="howto">
-      <li><b>Pick a question</b>: use a suggestion below or write your own.</li>
-      <li><b>Press "Run investigation"</b>. The free offline model works without any setup.</li>
-      <li><b>Watch the story</b>: the timeline explains each step in plain words, and the chart shows the neurons firing.</li>
-      <li><b>Read the result</b>: which explanations survived, and what the limits are.</li>
-      <li><b>Check it</b>: "Replay" re-runs everything to prove it's reproducible, and "Bias check" tests the ethics guardrail.</li>
+  <section class="section" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Ask</h3><p>You ask a question about how the circuit holds a memory.</p></li>
+      <li><span class="n">2</span><h3>Guess</h3><p>The model proposes a few competing explanations. Each one has to make a prediction that code can check.</p></li>
+      <li><span class="n">3</span><h3>Test</h3><p>The harness picks the experiment that best separates them and runs it in the simulator.</p></li>
+      <li><span class="n">4</span><h3>Learn</h3><p>Code grades each prediction. Ideas that fail get rewritten or dropped.</p></li>
     </ol>
   </section>
 
-  <!-- TRY IT -->
   <section class="section" id="try">
-    <h2 class="title">Try it</h2>
-    <div class="card try">
-      <label for="question" class="label">Your research question</label>
-      <textarea id="question" rows="2"></textarea>
-      <div class="chips" id="suggestions"></div>
-      <div class="controls">
-        <label>World <select id="env"></select></label>
-        <label>AI model <select id="model"></select></label>
-        <label>Experiments <input id="budget" type="number" min="1" max="10" value="6" /></label>
+    <h2>Try it</h2>
+    <div class="try-grid">
+      <ol class="howto">
+        <li>Pick an example question or write your own.</li>
+        <li>Press <b>Run</b>. The offline model is free and needs no key.</li>
+        <li>Follow the timeline while the chart shows the neurons firing.</li>
+        <li>Read which ideas held up, then press <b>Replay</b> to check the numbers are reproducible.</li>
+      </ol>
+      <div class="form">
+        <label for="question" class="label">Research question</label>
+        <textarea id="question" rows="3"></textarea>
+        <div class="examples"><span class="muted">Examples:</span><div id="suggestions"></div></div>
+        <div class="row">
+          <label>World <select id="env"></select></label>
+          <label>Model <select id="model"></select></label>
+          <label>Experiments <input id="budget" type="number" min="1" max="10" value="6" /></label>
+        </div>
+        <div class="row">
+          <button id="run" class="btn primary">Run</button>
+          <button id="screen" class="btn">Check the question first</button>
+          <button id="stop" class="btn stop" disabled>Stop</button>
+        </div>
+        <div id="screenResult" class="screen"></div>
       </div>
-      <div class="controls">
-        <button id="run" class="btn primary">Run investigation</button>
-        <button id="screen" class="btn soft">Check my question</button>
-        <button id="stop" class="btn danger" disabled>Stop</button>
-      </div>
-      <div id="screenResult" class="screen"></div>
     </div>
   </section>
 
-  <!-- LIVE -->
   <section class="section" id="live">
-    <h2 class="title">What's happening</h2>
+    <h2>What's happening</h2>
     <div class="live">
-      <div class="card">
-        <div class="card-head"><h3 id="expTitle">The circuit</h3><div id="valueTabs" class="tabs"></div></div>
-        <div id="chart" class="chart"><div class="empty">Run an investigation to see neurons fire.</div></div>
-        <p class="legend"><span class="sw a"></span>Population A (holds the memory) <span class="sw b"></span>Population B (competitor) <span class="sw i"></span>Inhibitory cells <span class="sw s"></span>Stimulus</p>
-        <div id="why" class="why hidden"></div>
-      </div>
-      <div class="card">
+      <figure class="fig">
+        <div class="fig-head"><h3 id="expTitle">The circuit</h3><div id="valueTabs" class="vals"></div></div>
+        <div id="chart" class="chart"><p class="empty">The chart appears once the first experiment runs.</p></div>
+        <figcaption class="legend"><span class="sw a"></span>Population A, holds the memory <span class="sw b"></span>Population B, the competitor <span class="sw i"></span>Inhibitory cells <span class="sw s"></span>Stimulus on</figcaption>
+        <p id="why" class="why hidden"></p>
+      </figure>
+      <div class="log-wrap">
         <h3>Timeline</h3>
         <ol id="log" class="timeline"><li class="empty">Nothing yet.</li></ol>
       </div>
     </div>
   </section>
 
-  <!-- HYPOTHESES -->
   <section class="section">
-    <h2 class="title">Ideas being tested</h2>
-    <div id="hyps" class="hyps"><div class="card empty">The AI's competing explanations will appear here.</div></div>
+    <h2>Ideas being tested</h2>
+    <div id="hyps" class="hyps"><p class="empty">The model's explanations will show up here.</p></div>
   </section>
 
-  <!-- RESULT -->
   <section class="section">
-    <h2 class="title">Result</h2>
-    <div class="card result">
-      <div id="conclusion" class="muted">No result yet.</div>
-      <div class="controls">
-        <button id="replay" class="btn soft" disabled>Replay &amp; verify</button>
-        <button id="bias" class="btn soft">Run bias check</button>
-        <a id="traceLink" class="btn ghost hidden" href="#">Download full trace</a>
+    <h2>Result</h2>
+    <div class="result">
+      <div id="conclusion"><p class="muted">No result yet.</p></div>
+      <div class="row">
+        <button id="replay" class="btn" disabled>Replay and verify</button>
+        <button id="bias" class="btn">Run the bias check</button>
+        <a id="traceLink" class="btn link hidden" href="#">Download the full trace</a>
       </div>
       <div id="replayOut"></div>
       <div id="biasOut"></div>
     </div>
   </section>
 
-  <!-- GUARDRAILS -->
-  <section class="section">
-    <h2 class="title">Guardrails at work <span id="grCount" class="count"></span></h2>
-    <div class="layers">
-      <div class="layer l-scope"><b>Ethics</b><span>bias, harm, privacy</span></div>
-      <div class="layer l-hypothesis"><b>Ideas</b><span>testable, no moving goalposts</span></div>
-      <div class="layer l-design"><b>Method</b><span>one change at a time, enough repeats</span></div>
-      <div class="layer l-statistics"><b>Statistics</b><span>real effects, not noise</span></div>
-      <div class="layer l-claims"><b>Honesty</b><span>no over-claiming</span></div>
-    </div>
-    <details class="card guards-wrap">
+  <section class="section" id="guardrails">
+    <h2>Guardrails <span id="grCount" class="count"></span></h2>
+    <p class="muted intro">Every step passes through five layers of checks. They are ordinary code, so the model can't argue its way past them.</p>
+    <table class="layers">
+      <thead><tr><th>Layer</th><th>What it checks</th><th class="num">Stepped in</th></tr></thead>
+      <tbody>
+        <tr class="l-scope"><td>Ethics</td><td>No questions that compare groups of people, no clinical advice, no personal data</td><td class="num n">–</td></tr>
+        <tr class="l-hypothesis"><td>Ideas</td><td>Each idea is testable, and predictions are locked before the data comes in</td><td class="num n">–</td></tr>
+        <tr class="l-design"><td>Method</td><td>One change at a time, enough values and repeats, realistic parameter ranges</td><td class="num n">–</td></tr>
+        <tr class="l-statistics"><td>Statistics</td><td>Effects big enough to matter, corrected for multiple tests, ceilings spotted</td><td class="num n">–</td></tr>
+        <tr class="l-claims"><td>Honesty</td><td>No over-claiming, no causal words for things that weren't tested, limits listed</td><td class="num n">–</td></tr>
+      </tbody>
+    </table>
+    <details class="all-guards">
       <summary>Show every guardrail decision</summary>
       <div id="guards" class="guards"></div>
     </details>
   </section>
 
-  <footer class="foot">NEUROLOOP · team checkmate · roadtoycmu · Simulated models only.</footer>
-</div>
+</main>
+
+<footer class="foot wrap">
+  <p>NEUROLOOP, built by team checkmate for roadtoycmu. Everything here runs on a simplified simulated circuit and says nothing about real brains.</p>
+</footer>
 
 <div id="caption" class="caption hidden" role="status" aria-live="polite"></div>
 <script src="/static/app.js"></script>
