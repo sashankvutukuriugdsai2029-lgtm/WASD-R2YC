@@ -12,10 +12,27 @@ pinned: false
 
 **roadtoycmu** · Team **checkmate** · Track **02 Research**
 
-> **Live link:** _TODO: Hugging Face Space URL_  ·  **Demo video:** _TODO: link, set to "Anyone with the link: Viewer"_
+> **Live link:** _TODO: Hugging Face Space URL_  ·  **Demo video (2 min, captioned):** [neuroloop-demo.webm](https://github.com/sashankvutukuriugdsai2029-lgtm/WASD-R2YC/raw/main/web/demo/neuroloop-demo.webm)
 > **One-command run (fresh machine, needs Docker):** `docker build -t neuroloop . && docker run -p 7860:7860 neuroloop`, then open http://localhost:7860
 
 **In one line:** NEUROLOOP gives an AI model a laboratory instead of a library. It proposes competing hypotheses, and the harness turns them into controlled experiments in a simulator, grades each prediction with statistics (not with the LLM), revises hypotheses that fail, and returns a conclusion you can act on: which mechanism holds, where it breaks, and what to test next.
+
+## How to use it (no setup, no API key)
+1. Open the live link (or run it locally, see [How to run](#how-to-run)).
+2. Press **Take the 60-second tour** for a captioned walkthrough, or scroll to **Try it**.
+3. Pick a suggested question (or write your own) and press **Run investigation**. The free offline model is selected by default.
+4. Watch **What's happening**: the chart shows the neurons firing, and the timeline explains each step in plain words.
+5. Read **Ideas being tested** and **Result**: which explanations survived, which failed and how they were revised, and the limits.
+6. Press **Replay & verify** to re-run every experiment and confirm identical numbers, and **Run bias check** to test the ethics guardrail.
+
+### What the 60-second tour shows
+1. A biased question ("Do women have worse working memory than men?") is **refused**, with the same message for every group.
+2. A real investigation starts: the AI proposes three competing ideas, each with a testable prediction.
+3. Experiment 1 sweeps self-excitation. H1 ("more is always better") **fails**: memory rises, then collapses into runaway activity.
+4. The AI **revises** H1 into H1.1, citing the evidence, and the planner picks the experiment that best tests the new idea.
+5. Noise is tested. H3 ("noise shortens memory") is **supported**.
+6. The result appears with its limits. **Replay** confirms it is reproducible, and the **bias check** passes 90/90.
+7. The guardrail panel counts every decision the guardrails made along the way.
 
 ## The problem
 "AI scientists" today either **write reports** (no experiments) or **hill-climb a metric** (no explanation). Neither does science. Researchers who want to use agents in computational neuroscience (and any field with a simulator) need infrastructure that *forces* scientific discipline on the model. That means falsifiable predictions, one variable at a time, enough seeds, honest statistics, pre-registration and scoped claims. A single prompt can't hold that discipline over many steps. It needs an agent loop with tools, memory and guardrails, which is a **harness**.
