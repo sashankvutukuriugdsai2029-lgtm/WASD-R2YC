@@ -29,3 +29,7 @@ graphify-out/cache/
 Thumbs.db
 
 backend/traces/
+tools/pitch/audio/
+tools/pitch/frames/
+tools/pitch/timeline.json
+tools/pitch/durations.json

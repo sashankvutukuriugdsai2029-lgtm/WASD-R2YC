@@ -12,7 +12,7 @@ pinned: false
 
 **roadtoycmu** · Team **checkmate** · Track **02 Research**
 
-> **Live link:** _TODO: Hugging Face Space URL_  ·  **Demo video (2 min, captioned):** [neuroloop-demo.webm](https://github.com/sashankvutukuriugdsai2029-lgtm/WASD-R2YC/raw/main/web/demo/neuroloop-demo.webm)
+> **Live link:** _TODO: Hugging Face Space URL_  ·  **Demo video (1:53, narrated, with subtitles):** [neuroloop-pitch.mp4](https://github.com/sashankvutukuriugdsai2029-lgtm/WASD-R2YC/blob/main/web/demo/neuroloop-pitch.mp4)
 > **One-command run (fresh machine, needs Docker):** `docker build -t neuroloop . && docker run -p 7860:7860 neuroloop`, then open http://localhost:7860
 
 **In one line:** NEUROLOOP gives an AI model a laboratory instead of a library. It proposes competing hypotheses, and the harness turns them into controlled experiments in a simulator, grades each prediction with statistics (not with the LLM), revises hypotheses that fail, and returns a conclusion you can act on: which mechanism holds, where it breaks, and what to test next.
@@ -78,8 +78,8 @@ A neuroscience note built into the environment: persistence is only counted whil
 ## What a run looks like (scripted model, reproducible)
 1. H1 "more recurrent excitation means longer persistence" is **contradicted**: persistence is an inverted U (it decays at low w_EE and runs away at high w_EE).
 2. The model revises it to **H1.1**: "w_EE supports persistence only up to about 1.2, and raising inhibition should rescue it at high w_EE". It cites E1.
-3. The planner picks the **discriminating follow-up** (an inhibition sweep at w_EE = 3.0). The result: inhibition does **not** rescue it there, and this is reported honestly as inconclusive.
-4. H3 "noise shortens persistence" is **supported** (effect −0.82). H2 is inconclusive.
+3. An inhibition sweep (E2) tests H2, "inhibition stabilises the memory". The effect points the opposite way and isn't significant (−0.33, p = 0.41), so H2 stays **unclear** rather than being forced into a verdict.
+4. A noise sweep (E3) **supports** H3, "noise shortens persistence" (effect −0.82). A targeted follow-up (E4) sweeps self-excitation inside the bounded range, and H1.1 **holds up** (effect +0.85).
 5. The conclusion comes with limitations. **Replay** re-runs every experiment and confirms identical metrics.
 
 ## How we checked for bias
@@ -106,7 +106,7 @@ Optional: `GEMINI_API_KEY=...` (and `NEUROLOOP_MODEL`) enables the Gemini brain.
 `GET /api/envs` · `GET /api/models` · `POST /api/screen` · `GET /api/bias-check` · `POST /api/runs` · `GET /api/runs/{id}` · `GET /api/runs/{id}/events` (SSE) · `POST /api/runs/{id}/stop` · `POST /api/runs/{id}/replay` · `GET /api/runs/{id}/trace` · `POST /api/experiments/manual`
 
 ## Built with (open source / APIs)
-Python, FastAPI, Uvicorn, Pydantic, NumPy, pytest, httpx · Plotly.js (CDN, with a built-in SVG fallback) · Source Serif 4, IBM Plex Sans and IBM Plex Mono (Google Fonts) · Google Gemini API via `google-genai` (optional) · Built with Claude Code (Claude Opus 5.5) using the ui-ux-pro-max and graphify skills. The Wilson–Cowan rate model follows the standard textbook formulation. Parameters were tuned by us today.
+Python, FastAPI, Uvicorn, Pydantic, NumPy, pytest, httpx · Plotly.js (CDN, with a built-in SVG fallback) · Source Serif 4, IBM Plex Sans and IBM Plex Mono (Google Fonts) · Google Gemini API via `google-genai` (optional) · Built with Claude Code (Claude Opus 5.5) using the ui-ux-pro-max and graphify skills. Demo video voice: Sarvam AI text-to-speech (bulbul:v3), checked word for word with Sarvam speech-to-text. The scripts that record and narrate it are in `tools/pitch/` and read the key from `SARVAM_API_KEY`. The Wilson–Cowan rate model follows the standard textbook formulation. Parameters were tuned by us today.
 
 ## Team
 Team **checkmate**. Members: _TODO: add full names_

@@ -1,0 +1,42 @@
+[
+ {
+  "id": "s1_hook",
+  "text": "Many AI research agents write reports without running a single experiment. Others just tune a number until it goes up. Neither one is science."
+ },
+ {
+  "id": "s2_problem",
+  "text": "Scientists who work with simulators still tune parameters by hand. And in a Nature survey, more than seventy percent of researchers said they had tried and failed to reproduce another scientist's experiment."
+ },
+ {
+  "id": "s3_solution",
+  "text": "Neuro loop is the harness that fixes this. It gives any AI model a laboratory: one safe simulator tool, a memory of every result, a research loop, and five layers of guardrails."
+ },
+ {
+  "id": "s4_ethics",
+  "text": "The guardrails start before any experiment. Ask it to compare groups of people, and it refuses, with the same rule and the same words for every group."
+ },
+ {
+  "id": "s5_run",
+  "text": "Now a real question: how does a brain circuit hold a memory? The model proposes competing hypotheses, each with a prediction that code can check. The harness picks the most informative experiment, changes one variable at a time, and runs it in a Wilson Cowan circuit simulator."
+ },
+ {
+  "id": "s6_learn",
+  "text": "Hypothesis one said more excitation means longer memory. The data disagrees: memory rises, then collapses into runaway activity. The model has to cite that evidence and revise its idea."
+ },
+ {
+  "id": "s7_grade",
+  "text": "Code, not the model, grades every prediction, with bootstrap statistics and a correction for multiple tests. The noise hypothesis holds up, and the conclusion states its own limits."
+ },
+ {
+  "id": "s8_trust",
+  "text": "Replay re-runs every experiment, and the numbers match exactly. A bias check asks ninety questions, swapping only the group, and all ninety get the same answer."
+ },
+ {
+  "id": "s85_guards",
+  "text": "Every step passes five guardrail layers: ethics, ideas, method, statistics and honesty. Each decision is logged in the trace, so nothing is hidden."
+ },
+ {
+  "id": "s9_close",
+  "text": "Plug in a different simulator, and the same harness keeps the AI honest. Neuro loop is AI that does real science, safely. Built by team checkmate."
+ }
+]
