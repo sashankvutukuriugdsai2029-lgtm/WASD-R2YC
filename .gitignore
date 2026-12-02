@@ -27,3 +27,5 @@ graphify-out/cache/
 # os
 .DS_Store
 Thumbs.db
+
+backend/traces/

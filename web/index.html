@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEUROLOOP Research Harness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">NEUROLOOP</span><span class="sub">research harness</span></div>
+  <label>Environment <select id="env"></select></label>
+  <label>Model <select id="model"></select></label>
+  <label>Budget <input id="budget" type="number" min="1" max="10" value="6" /></label>
+  <button id="run" class="primary">Run investigation</button>
+  <button id="stop" class="danger" disabled>Stop</button>
+  <span class="badge" title="All conclusions are about the simulated model">Simulated model, not biological evidence</span>
+</header>
+
+<main class="grid">
+  <section class="card brief">
+    <h2>Research brief</h2>
+    <textarea id="question" rows="3" aria-label="Research question"></textarea>
+    <div class="row">
+      <button id="screen" class="ghost">Check scope &amp; ethics</button>
+      <span id="screenResult" class="muted"></span>
+    </div>
+    <div id="envDesc" class="muted small"></div>
+    <h2>Hypotheses <span class="muted small">(versioned, pre-registered)</span></h2>
+    <div id="hyps" class="hyps"><p class="muted">Run an investigation to see competing hypotheses.</p></div>
+  </section>
+
+  <section class="card live">
+    <div class="row between">
+      <h2>Live experiment <span id="expTitle" class="muted small"></span></h2>
+      <div id="valueTabs" class="tabs" role="tablist"></div>
+    </div>
+    <div id="chart" class="chart" aria-label="Activity over time"></div>
+    <div id="why" class="why"></div>
+    <h2>Experiment memory</h2>
+    <div class="tablewrap"><table id="exps"><thead><tr><th>Exp</th><th>Manipulated</th><th>Values</th><th>Controls changed</th><th>Primary metric by value</th><th>Flags</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card side">
+    <h2>Guardrails <span id="grCount" class="muted small"></span></h2>
+    <div class="legend small"><span class="sev block">block</span><span class="sev fix">fix</span><span class="sev warn">warn</span><span class="sev info">info</span></div>
+    <div id="guards" class="guards"></div>
+    <h2>Agent loop</h2>
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <section class="card wide">
+    <div class="row between">
+      <h2>Conclusion</h2>
+      <div class="row">
+        <button id="replay" class="ghost" disabled>Replay &amp; verify</button>
+        <a id="traceLink" class="ghost btn" href="#" aria-disabled="true">Download trace (JSONL)</a>
+        <button id="bias" class="ghost">Run bias check</button>
+      </div>
+    </div>
+    <div id="conclusion" class="muted">No conclusion yet.</div>
+    <div id="biasOut" class="small"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
